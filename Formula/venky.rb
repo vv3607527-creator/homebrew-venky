@@ -17,14 +17,12 @@ class Venky < Formula
 
   on_intel do
     url "https://github.com/vv3607527-creator/venky-code/releases/download/v#{version}/VENKY-Linux-x86_64.AppImage"
-    # Placeholder until the first release publishes; replaced by .github/workflows/update.yml.
-    sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+    sha256 "8a8021aeae6344d532c8caa5a64833228ca917d9bccf44dbe84c1dce5483deb0"
   end
 
   on_arm do
     url "https://github.com/vv3607527-creator/venky-code/releases/download/v#{version}/VENKY-Linux-aarch64.AppImage"
-    # Placeholder until the first release publishes; replaced by .github/workflows/update.yml.
-    sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+    sha256 "7648ba248147a35039f2d8ddb67f9fa686896321ac83ad5258b63727b68d9308"
   end
 
   def install

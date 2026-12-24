@@ -2,8 +2,8 @@ cask "venky" do
   arch arm: "arm64", intel: "x64"
 
   version "0.3.53"
-  # Replaced with per-arch SHA-256 digests by .github/workflows/update.yml once the first release publishes.
-  sha256 :no_check
+  sha256 arm:   "21cb26fd006dc2f787148aef22b10b602c9b32500ec028f24c438397d6e33979",
+         intel: "3055fa2e65844cd8ea090efcbf8e095c4db40ba62e31f68e578753b99b5bd68c"
 
   url "https://github.com/vv3607527-creator/venky-code/releases/download/v#{version}/VENKY-macOS-#{arch}.dmg"
   name "VENKY Code"
