@@ -29,10 +29,14 @@ brew install vv3607527-creator/homebrew-venky/venky
 - Installs `VENKY-Linux-x86_64.AppImage` or `VENKY-Linux-aarch64.AppImage` as `venky`.
 - AppImages may require FUSE 2 (`libfuse2`). If FUSE is unavailable, run `APPIMAGE_EXTRACT_AND_RUN=1 venky`.
 
+### Terminal installer (pending npm publication)
+
+Once the `venky-code` npm package is published, you will also be able to install any desktop build with `npx venky-code` (`--dry-run` downloads and verifies only).
+
 ## Preview / unsigned builds & checksums
 
-- Preview macOS builds may be ad-hoc signed rather than notarized with an Apple Developer ID. This cask includes no preflight/postflight scripts and does not strip the quarantine attribute; if Gatekeeper blocks the first launch, open **System Settings → Privacy & Security** and choose **Open Anyway**.
-- Before the first GitHub Release is published on `vv3607527-creator/venky-code`, `Casks/venky.rb` uses `sha256 :no_check` and `Formula/venky.rb` holds placeholder zero digests. `.github/workflows/update.yml` runs every 3 hours (and on `workflow_dispatch` / `venky-release` dispatch) to replace them with the real SHA-256 digests from each release's `.sha256` sidecars.
+- Preview macOS builds carry an ad-hoc signature rather than a notarized Apple Developer ID signature. This cask includes no preflight/postflight scripts and does not strip the quarantine attribute; if Gatekeeper refuses to open a preview build (**Open Anyway** in **System Settings → Privacy & Security** does not always clear ad-hoc builds), run `xattr -dr com.apple.quarantine "/Applications/VENKY Code.app"` once.
+- `Casks/venky.rb` and `Formula/venky.rb` pin the real SHA-256 digests from each GitHub Release's `.sha256` sidecars on `vv3607527-creator/venky-code`. `.github/workflows/update.yml` runs every 3 hours (and on `workflow_dispatch` / `venky-release` dispatch) to keep the tap updated automatically.
 
 ## Credits
 
